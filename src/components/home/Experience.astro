@@ -1,0 +1,171 @@
+---
+import { jobs } from '../../data/portfolio';
+---
+
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index">02 / EXPERIENCE</span>
+      <h2 class="section-title display">Where I've<br /><em class="serif-accent">worked</em></h2>
+      <span class="section-note">2020 — Present</span>
+    </div>
+
+    <div class="jobs">
+      {
+        jobs.map((job, i) => (
+          <article class="job reveal" style={`--reveal-delay: ${i * 80}ms`}>
+            <div class="job-side">
+              <span class="mono job-period">{job.period}</span>
+              <span class="mono job-loc">{job.location}</span>
+              {job.current && <span class="mono job-current">● Current</span>}
+            </div>
+
+            <div class="job-main">
+              <h3 class="job-role">{job.role}</h3>
+              <div class="job-company mono">{job.company}</div>
+              <p class="job-summary">{job.summary}</p>
+              <ul class="job-points">
+                {job.achievements.map((a) => (
+                  <li>{a}</li>
+                ))}
+              </ul>
+              <div class="job-tech">
+                {job.tech.map((t) => (
+                  <span class="mono tech-tag">{t}</span>
+                ))}
+              </div>
+            </div>
+
+            <span class="job-index mono" aria-hidden="true">{job.index}</span>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .jobs {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .job {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding: clamp(2rem, 5vw, 3.5rem) 0;
+    border-bottom: 1px solid var(--hairline);
+    position: relative;
+  }
+
+  .job-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.4rem;
+  }
+
+  .job-period {
+    color: var(--ink);
+    font-size: 0.78rem;
+  }
+
+  .job-loc {
+    color: var(--ink-faint);
+  }
+
+  .job-current {
+    color: #4ade80;
+    margin-top: 0.4rem;
+  }
+
+  .job-role {
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+  }
+
+  .job-company {
+    color: var(--accent);
+    font-size: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .job-summary {
+    color: var(--ink);
+    font-size: 1.05rem;
+    margin-bottom: 1.25rem;
+    max-width: 56ch;
+  }
+
+  .job-points {
+    list-style: none;
+    max-width: 62ch;
+  }
+
+  .job-points li {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    padding-left: 1.5rem;
+    position: relative;
+    margin-bottom: 0.7rem;
+    line-height: 1.6;
+  }
+
+  .job-points li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent-dim);
+  }
+
+  .job-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .tech-tag {
+    border: 1px solid var(--hairline);
+    padding: 0.35rem 0.7rem;
+    font-size: 0.65rem;
+    color: var(--ink-mute);
+    transition:
+      color 0.3s,
+      border-color 0.3s;
+  }
+
+  .job:hover .tech-tag {
+    border-color: rgba(226, 163, 78, 0.25);
+    color: var(--ink-soft);
+  }
+
+  .job-index {
+    position: absolute;
+    right: 0;
+    top: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(237, 236, 231, 0.12);
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+
+  @media (max-width: 760px) {
+    .job {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .job-side {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: baseline;
+    }
+    .job-index {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,397 @@
+---
+import { person } from '../../data/portfolio';
+---
+
+<section class="section" id="terminal">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index">05 / INTERACTIVE</span>
+      <h2 class="section-title display">Talk to the<br /><em class="serif-accent">machine</em></h2>
+    </div>
+
+    <div class="terminal reveal" id="terminal-window">
+      <div class="term-chrome">
+        <div class="term-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="mono term-title">visitor@suhaill.dev — zsh</span>
+        <span class="mono term-hint">type <button class="term-help-btn" data-cmd="help">help</button></span>
+      </div>
+
+      <div class="term-body" id="term-body">
+        <div id="term-output" aria-live="polite">
+          <div class="term-line term-dim">Last login: <span id="term-date"></span> on ttys001</div>
+          <div class="term-line term-dim">Interactive shell — try <button class="term-cmd-link" data-cmd="whoami">whoami</button>, <button class="term-cmd-link" data-cmd="projects">projects</button> or <button class="term-cmd-link" data-cmd="contact">contact</button></div>
+        </div>
+
+        <form class="term-input-row" id="term-form">
+          <span class="term-prompt" aria-hidden="true"><span class="term-user">visitor</span>@<span class="term-host">suhaill.dev</span> <span class="term-path">~</span> %</span>
+          <input
+            type="text"
+            id="term-input"
+            class="term-input"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Terminal input — type a command"
+          />
+        </form>
+      </div>
+    </div>
+
+    <div class="term-shortcuts reveal">
+      <span class="mono term-sc-label">Quick commands:</span>
+      {
+        ['whoami', 'experience', 'projects', 'skills', 'contact', 'resume'].map((cmd) => (
+          <button class="mono term-chip" data-cmd={cmd}>
+            {cmd}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ email: person.email, linkedin: person.socials.linkedin, github: person.socials.github, resumeUrl: person.resumeUrl }}>
+  const body = document.getElementById('term-body');
+  const output = document.getElementById('term-output');
+  const input = document.getElementById('term-input');
+  const form = document.getElementById('term-form');
+
+  // live date in the welcome line
+  const dateEl = document.getElementById('term-date');
+  if (dateEl) dateEl.textContent = new Date().toDateString();
+
+  const A = 'term-accent';
+  const D = 'term-dim';
+  const G = 'term-green';
+
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+  const responses = {
+    help: () =>
+      `<span class="${A}">available commands</span>\n` +
+      [
+        ['whoami', 'who is this guy'],
+        ['about', 'the short version'],
+        ['experience', 'work history'],
+        ['projects', 'systems in production'],
+        ['skills', 'the working stack'],
+        ['contact', 'get in touch'],
+        ['socials', 'find me elsewhere'],
+        ['resume', 'grab the PDF'],
+        ['clear', 'wipe the screen'],
+      ]
+        .map(([c, d]) => `  <span class="${G}">${c.padEnd(12)}</span> <span class="${D}">${d}</span>`)
+        .join('\n'),
+    whoami: () =>
+      `<span class="${A}">mohammed suhail</span>\nsenior software engineer — dubai, uae\n6+ years building enterprise & government platforms\n<span class="${D}">currently: creative city free zone authority (fujairah)</span>`,
+    about: () =>
+      `backend-leaning engineer specializing in the systems businesses actually run on:\njava spring boot microservices, php laravel platforms, aws infrastructure.\n<span class="${D}">type</span> <span class="${G}">experience</span> <span class="${D}">for the full history</span>`,
+    experience: () =>
+      [
+        ['2023—now ', 'Sr. Software Developer', 'Creative City Free Zone — Govt. Authority'],
+        ['2021—2023', 'Software Developer     ', 'Zone Delivery Services LLC, Dubai'],
+        ['2020—2021', 'Software Engineer      ', 'Quest Innovative Solutions, Kerala'],
+      ]
+        .map(
+          ([p, r, c]) =>
+            `<span class="${A}">${p}</span>  <span class="${G}">${r}</span>  <span class="${D}">${c}</span>`
+        )
+        .join('\n') + `\n<span class="${D}">scroll to §02 for details — or type</span> <span class="${G}">projects</span>`,
+    projects: () =>
+      [
+        ['creative-city', 'gov.ae public licensing portal', 'php / laravel'],
+        ['cc-portal    ', 'free-zone operations backbone ', 'java / spring boot'],
+        ['rider-souq   ', 'delivery operations platform  ', 'java / spring boot'],
+        ['zone-msp     ', 'service-business management   ', 'php / laravel'],
+      ]
+        .map(([n, d, s]) => `<span class="${G}">${n}</span>  ${d}  <span class="${D}">${s}</span>`)
+        .join('\n') + `\n<span class="${D}">full case studies at §03 — or scroll up</span>`,
+    skills: () =>
+      `<span class="${A}">backend</span>      java · spring boot · php · laravel · rest api design\n<span class="${A}">frontend</span>     react · vue · typescript · html/css\n<span class="${A}">infra/data</span>   aws · docker · postgresql · mysql · oracle`,
+    contact: () =>
+      `email    <a href="mailto:${email}" class="${G}">${email}</a>\nphone    <span class="${G}">+971 56 744 0267</span>\nbase     <span class="${D}">dubai, uae — utc+4</span>\n<span class="${D}">or use the form in §06 — I actually read it</span>`,
+    socials: () =>
+      `linkedin  <a href="${linkedin}" target="_blank" rel="noopener" class="${G}">in/mohammedsuhailk</a>\ngithub    <a href="${github}" target="_blank" rel="noopener" class="${G}">@suhail56</a>`,
+    resume: () => {
+      window.open(resumeUrl, '_blank', 'noopener');
+      return `<span class="${G}">opening cv in new tab…</span>`;
+    },
+    sudo: () => `<span class="term-red">permission denied</span> — nice try. incident reported to /dev/null`,
+    sudo2: () => '',
+    hello: () => 'hello. type <span class="term-green">help</span> if you\'re lost',
+    hi: () => 'hello. type <span class="term-green">help</span> if you\'re lost',
+  };
+
+  const history = [];
+  let hIndex = -1;
+
+  const print = (html) => {
+    const div = document.createElement('div');
+    div.className = 'term-block';
+    div.innerHTML = html.replace(/\n/g, '<br>');
+    output.appendChild(div);
+  };
+
+  const echoInput = (raw) => {
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    const promptSpan = document.createElement('span');
+    promptSpan.className = 'term-prompt';
+    promptSpan.textContent = 'visitor@suhaill.dev ~ %';
+    const cmdSpan = document.createElement('span');
+    cmdSpan.textContent = ' ' + raw; // textContent — never innerHTML for user input
+    div.appendChild(promptSpan);
+    div.appendChild(cmdSpan);
+    output.appendChild(div);
+  };
+
+  const scrollDown = () => {
+    body.scrollTop = body.scrollHeight;
+  };
+
+  const run = (raw) => {
+    const cmd = raw.trim().toLowerCase();
+    echoInput(raw);
+    if (!cmd) return;
+    history.push(raw);
+    hIndex = history.length;
+
+    if (cmd === 'clear') {
+      output.innerHTML = '';
+      return;
+    }
+    if (cmd === 'sudo' || cmd.startsWith('sudo ')) {
+      print(responses.sudo());
+    } else if (responses[cmd]) {
+      print(responses[cmd]());
+    } else {
+      print(`<span class="term-red">command not found:</span> ${esc(cmd)} — try <span class="${G}">help</span>`);
+    }
+    scrollDown();
+  };
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!input) return;
+    run(input.value);
+    input.value = '';
+  });
+
+  // arrow-key history
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (hIndex > 0) {
+        hIndex--;
+        input.value = history[hIndex] ?? '';
+      }
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (hIndex < history.length - 1) {
+        hIndex++;
+        input.value = history[hIndex] ?? '';
+      } else {
+        hIndex = history.length;
+        input.value = '';
+      }
+    }
+  });
+
+  // focus input when clicking anywhere in the terminal
+  document.getElementById('terminal-window')?.addEventListener('click', (e) => {
+    if (e.target.closest('button, a')) return;
+    input?.focus();
+  });
+
+  // clickable command chips + inline command links
+  document.querySelectorAll('[data-cmd]').forEach((el) => {
+    el.addEventListener('click', () => {
+      run(el.dataset.cmd);
+      input?.focus();
+    });
+  });
+</script>
+
+<style>
+  .terminal {
+    border: 1px solid var(--hairline);
+    background: #0d0d0f;
+    box-shadow:
+      0 30px 80px -20px rgba(0, 0, 0, 0.7),
+      0 0 0 1px rgba(226, 163, 78, 0.04);
+    max-width: 56rem;
+  }
+
+  .term-chrome {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--hairline-soft);
+    background: var(--bg-raise);
+  }
+
+  .term-dots {
+    display: flex;
+    gap: 7px;
+  }
+
+  .term-dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #2e2e31;
+  }
+
+  .term-dots span:nth-child(1) { background: #3d3d41; }
+  .term-dots span:nth-child(2) { background: #3d3d41; }
+  .term-dots span:nth-child(3) { background: var(--accent-dim); }
+
+  .term-title {
+    color: var(--ink-faint);
+    font-size: 0.68rem;
+  }
+
+  .term-hint {
+    margin-left: auto;
+    color: var(--ink-faint);
+    font-size: 0.68rem;
+  }
+
+  .term-help-btn {
+    color: var(--accent);
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    border-bottom: 1px solid var(--accent-dim);
+  }
+
+  .term-body {
+    height: 24rem;
+    overflow-y: auto;
+    padding: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.75;
+    cursor: text;
+  }
+
+  .term-line {
+    margin-bottom: 0.5rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .term-block {
+    margin-bottom: 1.1rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--ink-soft);
+    padding-left: 0.25rem;
+  }
+
+  .term-body :global(.term-dim) {
+    color: var(--ink-faint);
+  }
+
+  .term-body :global(.term-accent) {
+    color: var(--accent);
+  }
+
+  .term-body :global(.term-green) {
+    color: #7ec98f;
+  }
+
+  .term-body :global(.term-red) {
+    color: #e06c6c;
+  }
+
+  .term-body :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .term-prompt {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .term-user { color: #7ec98f; }
+  .term-host { color: var(--accent); }
+  .term-path { color: var(--ink-mute); }
+
+  .term-input-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .term-input {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    outline: none !important;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: inherit;
+    caret-color: var(--accent);
+    padding: 0;
+  }
+
+  .term-cmd-link {
+    color: #7ec98f;
+    font-family: inherit;
+    font-size: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 0;
+  }
+
+  .term-cmd-link:hover {
+    color: var(--accent);
+  }
+
+  .term-shortcuts {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .term-sc-label {
+    color: var(--ink-faint);
+    margin-right: 0.5rem;
+  }
+
+  .term-chip {
+    border: 1px solid var(--hairline);
+    color: var(--ink-mute);
+    padding: 0.45rem 0.9rem;
+    font-size: 0.68rem;
+    transition:
+      color 0.3s,
+      border-color 0.3s,
+      background 0.3s;
+  }
+
+  .term-chip:hover {
+    color: var(--accent);
+    border-color: var(--accent-dim);
+    background: var(--accent-soft);
+  }
+
+  @media (max-width: 640px) {
+    .term-body {
+      height: 20rem;
+      padding: 1rem;
+      font-size: 0.78rem;
+    }
+    .term-hint {
+      display: none;
+    }
+  }
+</style>

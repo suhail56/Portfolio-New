@@ -1,0 +1,229 @@
+---
+import { person } from '../../data/portfolio';
+---
+
+<section class="hero" id="home">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <span class="crosshair hero-ch-1" aria-hidden="true"></span>
+  <span class="crosshair hero-ch-2" aria-hidden="true"></span>
+
+  <div class="container hero-inner">
+    <p class="hero-eyebrow mono reveal">
+      <span class="mono-accent">{person.name}</span> — {person.role} · {person.location}
+    </p>
+
+    <h1 class="hero-title display">
+      <span class="hero-line reveal" style="--reveal-delay: 80ms">I build the systems</span>
+      <span class="hero-line reveal" style="--reveal-delay: 180ms"
+        >businesses <em class="serif-accent">run&nbsp;on.</em></span
+      >
+    </h1>
+
+    <p class="hero-sub reveal" style="--reveal-delay: 300ms">
+      Six years engineering the platforms behind government authorities and enterprise operations —
+      <strong>Java Spring Boot</strong>, <strong>PHP Laravel</strong>, and the cloud infrastructure
+      underneath them.
+    </p>
+
+    <div class="hero-actions reveal" style="--reveal-delay: 420ms">
+      <a href="#work" class="btn btn-primary">View selected work <span class="btn-arrow">→</span></a>
+      <a href={person.resumeUrl} target="_blank" rel="noopener" class="btn">Download CV</a>
+    </div>
+
+    <dl class="hero-spec reveal" style="--reveal-delay: 540ms">
+      <div class="spec-row">
+        <dt class="mono">Role</dt>
+        <dd>{person.role}</dd>
+      </div>
+      <div class="spec-row">
+        <dt class="mono">Stack</dt>
+        <dd>Java · Spring Boot · PHP · Laravel · AWS</dd>
+      </div>
+      <div class="spec-row">
+        <dt class="mono">Base</dt>
+        <dd>{person.location} (UTC+4)</dd>
+      </div>
+      <div class="spec-row">
+        <dt class="mono">Status</dt>
+        <dd class="spec-status"><span class="dot" aria-hidden="true"></span>{person.availability}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="hero-foot container">
+    <span class="mono hero-scroll">Scroll ↓</span>
+    <span class="mono hero-coord">25.2048° N, 55.2708° E</span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    padding-top: 4.5rem;
+  }
+
+  .hero-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--hairline-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hairline-soft) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 20%, transparent 75%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 55vw;
+    height: 55vw;
+    background: radial-gradient(circle, rgba(226, 163, 78, 0.07) 0%, transparent 62%);
+    pointer-events: none;
+  }
+
+  .hero-ch-1 {
+    top: 22%;
+    right: 12%;
+  }
+
+  .hero-ch-2 {
+    bottom: 30%;
+    left: 6%;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .hero-title {
+    font-size: clamp(2.9rem, 8.6vw, 6.8rem);
+    margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+    max-width: 14ch;
+  }
+
+  .hero-line {
+    display: block;
+  }
+
+  .hero-title em {
+    letter-spacing: 0;
+  }
+
+  .hero-sub {
+    max-width: 34rem;
+    color: var(--ink-soft);
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    line-height: 1.7;
+    margin-bottom: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .hero-sub strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(3rem, 7vw, 5rem);
+  }
+
+  .hero-spec {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    border-top: 1px solid var(--hairline);
+    max-width: 56rem;
+  }
+
+  .spec-row {
+    padding: 1.1rem 1.5rem 1.1rem 0;
+    border-right: 1px solid var(--hairline-soft);
+    margin-right: 1.5rem;
+  }
+
+  .spec-row:last-child {
+    border-right: 0;
+  }
+
+  .spec-row dt {
+    margin-bottom: 0.35rem;
+  }
+
+  .spec-row dd {
+    font-size: 0.92rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .spec-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
+  }
+
+  .hero-foot {
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-faint);
+    position: relative;
+    z-index: 1;
+    padding-bottom: 1.75rem;
+  }
+
+  .hero-scroll {
+    animation: bob 2.6s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(4px);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero-spec {
+      grid-template-columns: 1fr 1fr;
+    }
+    .spec-row {
+      border-right: 0;
+      margin-right: 0;
+    }
+    .hero-coord {
+      display: none;
+    }
+    .hero-ch-1,
+    .hero-ch-2 {
+      display: none;
+    }
+  }
+</style>
