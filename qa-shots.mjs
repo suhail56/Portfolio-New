@@ -35,6 +35,32 @@ for (const v of views) {
   await page.screenshot({ path: `qa/${v.name}-full.png`, fullPage: true });
   await page.screenshot({ path: `qa/${v.name}-hero.png` });
 
+  // hit-test: verify key interactive elements actually receive clicks
+  // (catches invisible-overlay regressions that screenshots can't)
+  const hits = await page.evaluate(() => {
+    const probe = (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return 'missing';
+      const r = el.getBoundingClientRect();
+      if (r.width === 0) return 'hidden'; // display:none at this viewport — not a failure
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return el.contains(hit) || hit === el ? 'ok' : `BLOCKED by ${hit?.tagName}.${hit?.className}`;
+    };
+    return {
+      heroCTA: probe('.hero-actions .btn-primary'),
+      navBrand: probe('.brand'),
+      termInput: probe('#term-input'),
+      contactSubmit: probe('#form-submit'),
+    };
+  });
+  const failures = Object.entries(hits).filter(([, v]) => v.startsWith('BLOCKED'));
+  if (failures.length) {
+    console.error(`HIT-TEST FAILURES [${v.name}]:`, JSON.stringify(hits));
+    process.exitCode = 1;
+  } else {
+    console.log(`hit-test ok [${v.name}]:`, JSON.stringify(hits));
+  }
+
   // individual sections
   for (const id of ['about', 'experience', 'work', 'stack', 'terminal', 'contact']) {
     const el = await page.$(`#${id}`);
