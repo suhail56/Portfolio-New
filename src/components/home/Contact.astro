@@ -123,12 +123,19 @@ import { person } from '../../data/portfolio';
     });
   });
 
+  // time-trap: the moment the form became interactive on this page.
+  // humans need several seconds to fill four validated fields; bots
+  // scrape and submit near-instantly.
+  const armedAt = Date.now();
+
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    // honeypot — silently "succeed" for bots
+    // honeypot + time-trap — silently drop bots without feedback,
+    // so they get no signal to adapt against
     const hp = document.getElementById('cf-company');
-    if (hp && hp.value !== '') {
+    const tooFast = Date.now() - armedAt < 2500;
+    if ((hp && hp.value !== '') || tooFast) {
       form.reset();
       return;
     }
