@@ -37,22 +37,27 @@ for (const v of views) {
 
   // hit-test: verify key interactive elements actually receive clicks
   // (catches invisible-overlay regressions that screenshots can't)
-  const hits = await page.evaluate(() => {
-    const probe = (sel) => {
-      const el = document.querySelector(sel);
+  const hits = {};
+  for (const [name, sel] of Object.entries({
+    heroCTA: '.hero-actions .btn-primary',
+    navBrand: '.brand',
+    termInput: '#term-input',
+    contactSubmit: '#form-submit',
+  })) {
+    hits[name] = await page.evaluate((selector) => {
+      const el = document.querySelector(selector);
       if (!el) return 'missing';
+      el.scrollIntoView({ block: 'center', behavior: 'instant' });
       const r = el.getBoundingClientRect();
       if (r.width === 0) return 'hidden'; // display:none at this viewport — not a failure
       const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      return el.contains(hit) || hit === el ? 'ok' : `BLOCKED by ${hit?.tagName}.${hit?.className}`;
-    };
-    return {
-      heroCTA: probe('.hero-actions .btn-primary'),
-      navBrand: probe('.brand'),
-      termInput: probe('#term-input'),
-      contactSubmit: probe('#form-submit'),
-    };
-  });
+      if (!hit) return 'offscreen';
+      return el.contains(hit) || hit === el
+        ? 'ok'
+        : `BLOCKED by ${hit.tagName}.${typeof hit.className === 'string' ? hit.className : hit.tagName}`;
+    }, sel);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
   const failures = Object.entries(hits).filter(([, v]) => v.startsWith('BLOCKED'));
   if (failures.length) {
     console.error(`HIT-TEST FAILURES [${v.name}]:`, JSON.stringify(hits));
