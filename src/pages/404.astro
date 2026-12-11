@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="404 — Page not found · Mohammed Suhail" description="This page doesn't exist.">
+  <section class="nf">
+    <div class="container nf-inner">
+      <p class="mono nf-eyebrow reveal">ERROR 404</p>
+
+      <div class="nf-term reveal" style="--reveal-delay: 100ms">
+        <div class="nf-line">
+          <span class="nf-prompt">visitor@suhaill.dev ~ %</span>
+          <span class="nf-cmd">open <span id="nf-path">this-page</span></span>
+        </div>
+        <div class="nf-out">
+          <span class="nf-red">command not found:</span> the page you're looking for doesn't exist,
+          was moved, or never did.
+        </div>
+      </div>
+
+      <h1 class="display nf-title reveal" style="--reveal-delay: 200ms">
+        Wrong <em class="serif-accent">terminal.</em>
+      </h1>
+
+      <div class="nf-actions reveal" style="--reveal-delay: 300ms">
+        <a href="/" class="btn btn-primary">Back to homepage <span class="btn-arrow">→</span></a>
+        <a href="/#work" class="btn">See the work</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // show the actual path the visitor tried
+  const el = document.getElementById('nf-path');
+  if (el) el.textContent = window.location.pathname;
+</script>
+
+<style>
+  .nf {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-top: 4.5rem;
+  }
+
+  .nf-inner {
+    max-width: 46rem;
+  }
+
+  .nf-eyebrow {
+    color: var(--accent);
+    margin-bottom: 2rem;
+  }
+
+  .nf-term {
+    border: 1px solid var(--hairline);
+    background: #0d0d0f;
+    padding: 1.25rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .nf-prompt {
+    color: var(--accent);
+    margin-right: 0.75rem;
+  }
+
+  .nf-cmd {
+    color: var(--ink);
+  }
+
+  .nf-out {
+    color: var(--ink-mute);
+    margin-top: 0.4rem;
+  }
+
+  .nf-red {
+    color: #e06c6c;
+  }
+
+  .nf-title {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    margin-bottom: 2.25rem;
+  }
+
+  .nf-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+</style>

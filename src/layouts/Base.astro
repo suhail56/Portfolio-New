@@ -2,6 +2,7 @@
 import { person } from '../data/portfolio';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -101,6 +102,7 @@ const personSchema = {
       <slot />
     </main>
     <Footer />
+    <CommandPalette />
 
     <script>
       // Reveal-on-scroll via IntersectionObserver

@@ -279,13 +279,13 @@ import { person } from '../../data/portfolio';
     cursor: text;
   }
 
-  .term-line {
+  :global(.term-line) {
     margin-bottom: 0.5rem;
     white-space: pre-wrap;
     word-break: break-word;
   }
 
-  .term-block {
+  :global(.term-block) {
     margin-bottom: 1.1rem;
     white-space: pre-wrap;
     word-break: break-word;
@@ -314,7 +314,7 @@ import { person } from '../../data/portfolio';
     text-underline-offset: 3px;
   }
 
-  .term-prompt {
+  :global(.term-prompt) {
     color: var(--accent);
     font-weight: 500;
   }

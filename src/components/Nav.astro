@@ -26,6 +26,9 @@ const links = [
           </a>
         ))
       }
+      <button class="cp-chip mono" data-cp-open aria-label="Open command palette (Ctrl+K)">
+        <span class="cp-chip-key">⌘K</span>
+      </button>
       <a href="/#contact" class="nav-cta">
         <span class="status-dot" aria-hidden="true"></span>
         Contact
@@ -178,6 +181,21 @@ const links = [
 
   .nav-link:hover {
     color: var(--ink);
+  }
+
+  .cp-chip {
+    border: 1px solid var(--hairline);
+    color: var(--ink-faint);
+    padding: 0.4rem 0.65rem;
+    font-size: 0.66rem;
+    transition:
+      color 0.3s,
+      border-color 0.3s;
+  }
+
+  .cp-chip:hover {
+    color: var(--accent);
+    border-color: var(--accent-dim);
   }
 
   .nav-cta {
