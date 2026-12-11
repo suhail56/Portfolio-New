@@ -15,7 +15,7 @@ export const person = {
   email: 'suhail3k@gmail.com',
   phone: '+971 56 744 0267',
   phoneHref: 'tel:+971567440267',
-  yearsExperience: 6,
+  yearsExperience: 7,
   resumeUrl: '/resume/Mohammed-Suhail-Resume.pdf',
   availability: 'Open to new opportunities',
   socials: {
