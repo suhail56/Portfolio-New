@@ -495,3 +495,214 @@ html.js .reveal.is-visible {
 .dg-arrowhead-accent {
   fill: rgba(226, 163, 78, 0.85);
 }
+
+/* ============================================================
+   REFINEMENT PASS — depth, light, precision
+   ============================================================ */
+
+/* tighter, more confident display type */
+.display {
+  letter-spacing: -0.035em;
+}
+
+/* gradient hairlines: lines that fade instead of ending abruptly */
+.section-index::after {
+  background: linear-gradient(90deg, rgba(226, 163, 78, 0.45), rgba(237, 236, 231, 0.06)) !important;
+  height: 1px;
+}
+
+/* section ambient: faint warm light bleeding from the top edge */
+.section {
+  position: relative;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 70vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(237, 236, 231, 0.14), transparent);
+  pointer-events: none;
+}
+
+/* buttons: sweep-fill interaction */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out);
+  z-index: -1;
+}
+
+.btn:hover {
+  color: #0a0a0b;
+  border-color: var(--accent);
+}
+
+.btn:hover::before {
+  transform: scaleX(1);
+}
+
+.btn-primary::before {
+  background: #f0b568;
+}
+
+.btn-primary:hover {
+  color: #0a0a0b;
+}
+
+.btn .btn-arrow,
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* links: grow-in underline */
+.u-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s var(--ease-out), color 0.3s;
+  padding-bottom: 1px;
+}
+
+.u-link:hover {
+  background-size: 100% 1px;
+}
+
+/* experience: visible ghost numerals + hover lift */
+.job {
+  position: relative;
+  transition: background 0.45s var(--ease-out), border-color 0.45s var(--ease-out);
+}
+
+.job:hover {
+  background: linear-gradient(180deg, rgba(237, 236, 231, 0.015), transparent 70%);
+}
+
+.job-index {
+  font-size: clamp(3.2rem, 7vw, 5.5rem) !important;
+  line-height: 0.8;
+  color: transparent !important;
+  -webkit-text-stroke: 1px rgba(237, 236, 231, 0.1);
+  transition: -webkit-text-stroke-color 0.45s;
+  user-select: none;
+}
+
+.job:hover .job-index {
+  -webkit-text-stroke-color: rgba(226, 163, 78, 0.35);
+}
+
+.job-role {
+  letter-spacing: -0.02em;
+}
+
+/* tech tags: pill refinement */
+.tech-tag {
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.job:hover .tech-tag {
+  border-color: rgba(237, 236, 231, 0.16);
+}
+
+/* project cards: deeper elevation + corner accents */
+.project {
+  position: relative;
+}
+
+.project::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 18px;
+  height: 18px;
+  border-top: 1px solid var(--accent);
+  border-right: 1px solid var(--accent);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+  pointer-events: none;
+}
+
+.project:hover::after {
+  opacity: 1;
+}
+
+.project:hover {
+  box-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(226, 163, 78, 0.08);
+}
+
+.project-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(10, 10, 11, 0.55) 100%);
+  pointer-events: none;
+}
+
+.project-index {
+  border-color: rgba(237, 236, 231, 0.18) !important;
+  z-index: 1;
+}
+
+/* skills: accent tick on hover */
+.skill-item,
+.skills li {
+  transition: color 0.3s, padding-left 0.3s var(--ease-out);
+}
+
+/* terminal window: deeper shadow for focus */
+.terminal-window,
+.terminal {
+  box-shadow: 0 32px 80px -32px rgba(0, 0, 0, 0.8);
+}
+
+/* form inputs: warmer focus ring */
+input:focus-visible,
+textarea:focus-visible {
+  outline: 1px solid var(--accent-dim);
+  outline-offset: 2px;
+}
+
+/* selection matches brand */
+::selection {
+  background: rgba(226, 163, 78, 0.28);
+  color: #f5f3ee;
+}
+
+/* smooth section-to-section rhythm: larger breathing room at section heads */
+.section-head {
+  margin-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+/* respect reduced motion for new sweep animations */
+@media (prefers-reduced-motion: reduce) {
+  .btn::before,
+  .btn-arrow {
+    transition: none;
+  }
+}
