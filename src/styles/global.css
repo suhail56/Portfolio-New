@@ -706,3 +706,10 @@ textarea:focus-visible {
     transition: none;
   }
 }
+
+/* clip decorative overflow (italic glyph overhang, ambient glows)
+   without breaking position: sticky — 'clip' unlike 'hidden' */
+html,
+body {
+  overflow-x: clip;
+}
