@@ -61,3 +61,24 @@ Formspree endpoint (free tier, 2-minute signup) — the rest of the logic stays 
 - `node qa-shots.mjs` — screenshots all sections at desktop/mobile widths into `qa/`
   (requires the dev server running and Chrome installed)
 - `node og-gen.mjs` — regenerates `public/og-image.png` (the social share card)
+
+## Server hardening (aaPanel / nginx)
+
+`deploy/nginx-headers.conf` contains the production nginx additions: security
+headers (X-Frame-Options, CSP report-only baseline, Referrer-Policy,
+Permissions-Policy), the branded 404 wiring, and immutable cache headers for
+`/_astro/` assets and `/fonts/`. Paste it into the aaPanel site config inside
+the `server {}` block, reload nginx, and verify with:
+
+```sh
+curl -sI https://suhaill.com | grep -iE 'x-frame|referrer|permissions|content-security'
+```
+
+Watch the browser console for CSP violations for a few days, then promote
+`Content-Security-Policy-Report-only` to enforcing by removing `-Report-only`.
+
+## Print CV
+
+`/cv` renders a print-perfect résumé page — browser Print (or Ctrl+P) produces
+a clean A4 PDF with the site chrome hidden. Keep its content in sync with
+`public/resume/Mohammed-Suhail-Resume.pdf`.

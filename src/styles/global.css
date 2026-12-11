@@ -3,6 +3,8 @@
    Warm near-black · amber accent · editorial serif + mono
    ============================================================ */
 
+@import './fonts.css';
+
 :root {
   /* color */
   --bg: #0a0a0b;
@@ -366,4 +368,130 @@ html.js .reveal.is-visible {
 :focus-visible {
   outline: 2px solid var(--accent-dim);
   outline-offset: 3px;
+}
+
+/* ---------- cross-document view transitions (progressive enhancement) ---------- */
+
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+::view-transition-old(root) {
+  animation: vt-out 0.16s ease both;
+}
+
+::view-transition-new(root) {
+  animation: vt-in 0.34s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* ---------- print ---------- */
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  body::after {
+    display: none;
+  }
+
+  .site-nav,
+  .site-footer,
+  .cp-overlay,
+  .skip-link,
+  .mobile-menu {
+    display: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- architecture diagrams ---------- */
+
+.dg {
+  width: 100%;
+  height: auto;
+  font-family: var(--font-mono);
+}
+
+.dg-box {
+  fill: rgba(237, 236, 231, 0.03);
+  stroke: rgba(237, 236, 231, 0.22);
+  stroke-width: 1;
+}
+
+.dg-box-core {
+  fill: rgba(226, 163, 78, 0.06);
+  stroke: rgba(226, 163, 78, 0.55);
+}
+
+.dg-box-ext {
+  fill: none;
+  stroke: rgba(226, 163, 78, 0.55);
+  stroke-dasharray: 4 3;
+}
+
+.dg-text {
+  fill: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dg-text-dim {
+  fill: var(--ink-mute);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dg-text-accent {
+  fill: var(--accent);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dg-line {
+  stroke: rgba(237, 236, 231, 0.3);
+  stroke-width: 1;
+  fill: none;
+}
+
+.dg-line-accent {
+  stroke: rgba(226, 163, 78, 0.65);
+  stroke-width: 1;
+  fill: none;
+}
+
+.dg-arrowhead {
+  fill: rgba(237, 236, 231, 0.5);
+}
+
+.dg-arrowhead-accent {
+  fill: rgba(226, 163, 78, 0.85);
 }

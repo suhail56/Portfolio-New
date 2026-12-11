@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import ArchDiagram from '../../components/diagrams/ArchDiagram.astro';
 import { projects } from '../../data/portfolio';
 import type { GetStaticPaths } from 'astro';
 import imgCreativeCity from '../../assets/projects/creative-city.avif';
@@ -100,7 +101,17 @@ const next = projects[(idx + 1) % projects.length];
       </section>
 
       <section class="case-section reveal">
-        <span class="mono case-sec-label">02 — What it does</span>
+        <span class="mono case-sec-label">02 — System topology</span>
+        <div class="case-sec-body">
+          <div class="case-diagram">
+            <ArchDiagram slug={project.slug} />
+          </div>
+          <p class="mono case-diagram-note">Simplified logical view — module boundaries, not infrastructure detail</p>
+        </div>
+      </section>
+
+      <section class="case-section reveal">
+        <span class="mono case-sec-label">03 — What it does</span>
         <div class="case-sec-body">
           <ul class="case-caps">
             {project.capabilities.map((cap) => (
@@ -111,7 +122,7 @@ const next = projects[(idx + 1) % projects.length];
       </section>
 
       <section class="case-section reveal">
-        <span class="mono case-sec-label">03 — Stack</span>
+        <span class="mono case-sec-label">04 — Stack</span>
         <div class="case-sec-body">
           <div class="case-stack">
             {project.stack.map((s) => (
@@ -122,7 +133,7 @@ const next = projects[(idx + 1) % projects.length];
       </section>
 
       <section class="case-section reveal">
-        <span class="mono case-sec-label">04 — Outcome</span>
+        <span class="mono case-sec-label">05 — Outcome</span>
         <div class="case-sec-body">
           <p class="case-outcome">{project.outcome}</p>
         </div>
@@ -382,5 +393,19 @@ const next = projects[(idx + 1) % projects.length];
     .case-nav-link.next {
       border-left: 0;
     }
+  }
+</style>
+
+<style>
+  .case-diagram {
+    border: 1px solid var(--hairline);
+    background: rgba(237, 236, 231, 0.015);
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+
+  .case-diagram-note {
+    margin-top: 0.9rem;
+    color: var(--ink-faint);
+    font-size: 0.62rem;
   }
 </style>

@@ -1,0 +1,299 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, jobs, skillGroups } from '../data/portfolio';
+---
+
+<Base
+  title="CV — Mohammed Suhail, Senior Software Engineer"
+  description="Print-friendly curriculum vitae of Mohammed Suhail — Senior Software Engineer, Dubai. Java Spring Boot, PHP Laravel, AWS."
+>
+  <div class="cv-page">
+    <div class="container">
+      <div class="cv-toolbar">
+        <a href="/" class="mono u-link">← suhaill.com</a>
+        <button class="btn btn-primary" id="print-btn">
+          Print / save as PDF <span class="btn-arrow">↓</span>
+        </button>
+      </div>
+
+      <article class="cv-doc">
+        <!-- header -->
+        <header class="cv-head">
+          <div>
+            <h1 class="cv-name">{person.name.toUpperCase()}</h1>
+            <p class="cv-role">{person.role}</p>
+          </div>
+          <address class="cv-contact">
+            <span>{person.location}</span>
+            <span>{person.phone}</span>
+            <span>{person.email}</span>
+            <span>linkedin.com/in/mohammedsuhailk</span>
+            <span>suhaill.com</span>
+          </address>
+        </header>
+
+        <!-- summary -->
+        <section class="cv-sec">
+          <h2 class="cv-sec-title">Summary</h2>
+          <p>
+            Software Engineer with 6+ years of experience developing and operating web applications
+            using Java Spring Boot and PHP Laravel. Proven expertise across the full project life
+            cycle — frontend, backend, and server management. Currently delivering enterprise
+            solutions for a UAE government organization.
+          </p>
+        </section>
+
+        <!-- skills -->
+        <section class="cv-sec">
+          <h2 class="cv-sec-title">Skills</h2>
+          <div class="cv-skills">
+            <p><strong>Backend:</strong> Java, Spring Boot, PHP, Laravel, Node.js, REST API design</p>
+            <p><strong>Frontend:</strong> React, Next.js, Vue.js, TypeScript, JavaScript, HTML/CSS</p>
+            <p><strong>Databases:</strong> MySQL, PostgreSQL, SQL Server, Redis</p>
+            <p><strong>Infra & Tools:</strong> AWS, Docker, CI/CD, Git, Jira, Postman, Swagger, Linux</p>
+            <p><strong>Concepts:</strong> Microservices, DevOps, API management, LLM API integration</p>
+          </div>
+        </section>
+
+        <!-- experience -->
+        <section class="cv-sec">
+          <h2 class="cv-sec-title">Work Experience</h2>
+          {
+            jobs.map((job) => (
+              <div class="cv-job">
+                <div class="cv-job-head">
+                  <div>
+                    <h3 class="cv-job-role">{job.role}</h3>
+                    <p class="cv-job-co">
+                      {job.company} • {job.location}
+                    </p>
+                  </div>
+                  <span class="cv-job-period">{job.period.replace('—', '–')}</span>
+                </div>
+                <ul>
+                  {job.achievements.map((a) => (
+                    <li>{a}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </section>
+
+        <!-- education -->
+        <section class="cv-sec">
+          <h2 class="cv-sec-title">Education</h2>
+          <div class="cv-job-head">
+            <div>
+              <h3 class="cv-job-role">Bachelor of Computer Applications (BCA)</h3>
+              <p class="cv-job-co">University of Calicut • Kerala, India</p>
+            </div>
+            <span class="cv-job-period">2017 – 2020</span>
+          </div>
+        </section>
+
+        <footer class="cv-foot">
+          <p>References available on request · suhaill.com</p>
+        </footer>
+      </article>
+    </div>
+  </div>
+</Base>
+
+<script>
+  document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .cv-page {
+    padding: clamp(6rem, 10vw, 8rem) 0 clamp(4rem, 7vw, 6rem);
+  }
+
+  .cv-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  /* document — dark "paper" on screen */
+  .cv-doc {
+    background: var(--bg-raise);
+    border: 1px solid var(--hairline);
+    padding: clamp(2rem, 5vw, 4rem);
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+
+  .cv-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.75rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 1.75rem;
+  }
+
+  .cv-name {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+
+  .cv-role {
+    color: var(--accent);
+    font-size: 1.05rem;
+    margin-top: 0.3rem;
+  }
+
+  .cv-contact {
+    font-style: normal;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    text-align: right;
+  }
+
+  .cv-sec {
+    margin-bottom: 1.75rem;
+  }
+
+  .cv-sec-title {
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .cv-sec p {
+    color: var(--ink-soft);
+    font-size: 0.97rem;
+    line-height: 1.65;
+  }
+
+  .cv-skills p {
+    margin-bottom: 0.35rem;
+  }
+
+  .cv-skills strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .cv-job {
+    margin-bottom: 1.5rem;
+  }
+
+  .cv-job:last-child {
+    margin-bottom: 0;
+  }
+
+  .cv-job-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+  }
+
+  .cv-job-role {
+    font-size: 1.08rem;
+    font-weight: 600;
+  }
+
+  .cv-job-co {
+    color: var(--ink-mute);
+    font-size: 0.92rem;
+  }
+
+  .cv-job-period {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-mute);
+    white-space: nowrap;
+  }
+
+  .cv-job ul {
+    padding-left: 1.15rem;
+  }
+
+  .cv-job li {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0.3rem;
+  }
+
+  .cv-foot {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--hairline);
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    text-align: center;
+  }
+
+  /* ---------- print: clean white document ---------- */
+  @media print {
+    .cv-toolbar {
+      display: none;
+    }
+
+    .cv-page {
+      padding: 0;
+    }
+
+    .cv-doc {
+      background: #fff;
+      border: 0;
+      padding: 0;
+      max-width: none;
+      color: #111;
+    }
+
+    .cv-head {
+      border-bottom-color: #111;
+    }
+
+    .cv-name,
+    .cv-job-role,
+    .cv-skills strong {
+      color: #000;
+    }
+
+    .cv-role,
+    .cv-sec-title {
+      color: #444;
+    }
+
+    .cv-sec p,
+    .cv-contact,
+    .cv-job li,
+    .cv-job-co,
+    .cv-job-period {
+      color: #222;
+    }
+
+    .cv-sec-title {
+      border-bottom-color: #999;
+    }
+
+    .cv-sec {
+      break-inside: avoid;
+    }
+
+    .cv-job {
+      break-inside: avoid;
+    }
+  }
+</style>

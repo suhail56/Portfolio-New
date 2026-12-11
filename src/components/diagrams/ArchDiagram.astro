@@ -1,0 +1,157 @@
+---
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+
+// arrowhead markers shared across all diagrams
+const defs = (
+  `<defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" class="dg-arrowhead"/>
+    </marker>
+    <marker id="ahA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" class="dg-arrowhead-accent"/>
+    </marker>
+  </defs>`
+);
+---
+
+{
+  slug === 'cc-portal' && (
+    <svg class="dg" viewBox="0 0 640 400" role="img" aria-label="CC Portal system topology">
+      <Fragment set:html={defs} />
+      <!-- staff -->
+      <rect x="24" y="150" width="110" height="48" class="dg-box" />
+      <text x="79" y="170" text-anchor="middle" class="dg-text">Authority</text>
+      <text x="79" y="186" text-anchor="middle" class="dg-text">staff</text>
+
+      <!-- core platform -->
+      <rect x="200" y="80" width="230" height="240" class="dg-box dg-box-core" />
+      <text x="315" y="104" text-anchor="middle" class="dg-text-accent">CC Portal — Spring Boot</text>
+
+      <rect x="222" y="124" width="88" height="34" class="dg-box" />
+      <text x="266" y="145" text-anchor="middle" class="dg-text-dim">Licensing</text>
+      <rect x="322" y="124" width="88" height="34" class="dg-box" />
+      <text x="366" y="145" text-anchor="middle" class="dg-text-dim">Visas</text>
+      <rect x="222" y="170" width="88" height="34" class="dg-box" />
+      <text x="266" y="191" text-anchor="middle" class="dg-text-dim">HR ops</text>
+      <rect x="322" y="170" width="88" height="34" class="dg-box" />
+      <text x="366" y="191" text-anchor="middle" class="dg-text-dim">Compliance</text>
+
+      <text x="315" y="236" text-anchor="middle" class="dg-text-dim">microservices · docker</text>
+      <text x="315" y="252" text-anchor="middle" class="dg-text-dim">api management</text>
+
+      <!-- database -->
+      <rect x="245" y="346" width="140" height="36" class="dg-box" />
+      <text x="315" y="369" text-anchor="middle" class="dg-text-dim">Database</text>
+
+      <!-- externals -->
+      <rect x="478" y="92" width="140" height="52" class="dg-box dg-box-ext" />
+      <text x="548" y="113" text-anchor="middle" class="dg-text-accent">Ministry of</text>
+      <text x="548" y="129" text-anchor="middle" class="dg-text-accent">Economy (UAE)</text>
+
+      <rect x="478" y="236" width="140" height="44" class="dg-box dg-box-ext" />
+      <text x="548" y="262" text-anchor="middle" class="dg-text-accent">Payment gateway</text>
+
+      <!-- edges -->
+      <line x1="134" y1="174" x2="196" y2="174" class="dg-line" marker-end="url(#ah)" />
+      <line x1="315" y1="320" x2="315" y2="342" class="dg-line" marker-end="url(#ah)" />
+      <line x1="430" y1="118" x2="474" y2="118" class="dg-line-accent" marker-end="url(#ahA)" />
+      <line x1="474" y1="134" x2="430" y2="134" class="dg-line-accent" marker-end="url(#ahA)" />
+      <line x1="430" y1="252" x2="474" y2="252" class="dg-line-accent" marker-end="url(#ahA)" />
+      <line x1="474" y1="266" x2="430" y2="266" class="dg-line-accent" marker-end="url(#ahA)" />
+      <text x="452" y="106" text-anchor="middle" class="dg-text-dim" font-size="8">secure</text>
+    </svg>
+  )
+}
+
+{
+  slug === 'creative-city' && (
+    <svg class="dg" viewBox="0 0 640 330" role="img" aria-label="Creative City portal topology">
+      <Fragment set:html={defs} />
+      <rect x="24" y="110" width="130" height="56" class="dg-box" />
+      <text x="89" y="133" text-anchor="middle" class="dg-text">Businesses &amp;</text>
+      <text x="89" y="149" text-anchor="middle" class="dg-text">license holders</text>
+
+      <rect x="220" y="96" width="220" height="84" class="dg-box dg-box-core" />
+      <text x="330" y="128" text-anchor="middle" class="dg-text-accent">creativecity.gov.ae</text>
+      <text x="330" y="146" text-anchor="middle" class="dg-text-dim">PHP · Laravel portal</text>
+      <text x="330" y="164" text-anchor="middle" class="dg-text-dim">licensing catalog · application funnel</text>
+
+      <rect x="500" y="104" width="116" height="40" class="dg-box" />
+      <text x="558" y="128" text-anchor="middle" class="dg-text-dim">MySQL</text>
+
+      <rect x="220" y="248" width="220" height="52" class="dg-box dg-box-ext" />
+      <text x="330" y="270" text-anchor="middle" class="dg-text-accent">CC Portal back-office</text>
+      <text x="330" y="286" text-anchor="middle" class="dg-text-dim">staff processing — case study 02</text>
+
+      <line x1="154" y1="138" x2="216" y2="138" class="dg-line" marker-end="url(#ah)" />
+      <line x1="440" y1="124" x2="496" y2="124" class="dg-line" marker-end="url(#ah)" />
+      <line x1="330" y1="180" x2="330" y2="244" class="dg-line-accent" marker-end="url(#ahA)" />
+      <text x="348" y="216" class="dg-text-dim" font-size="8">applications</text>
+    </svg>
+  )
+}
+
+{
+  slug === 'rider-souq' && (
+    <svg class="dg" viewBox="0 0 640 330" role="img" aria-label="Rider Souq platform topology">
+      <Fragment set:html={defs} />
+      <rect x="24" y="100" width="130" height="60" class="dg-box" />
+      <text x="89" y="124" text-anchor="middle" class="dg-text">Ops team ·</text>
+      <text x="89" y="140" text-anchor="middle" class="dg-text">client apps</text>
+
+      <rect x="220" y="60" width="220" height="180" class="dg-box dg-box-core" />
+      <text x="330" y="86" text-anchor="middle" class="dg-text-accent">REST API layer</text>
+      <text x="330" y="102" text-anchor="middle" class="dg-text-dim">Java · Spring Boot</text>
+
+      <rect x="244" y="122" width="172" height="30" class="dg-box" />
+      <text x="330" y="141" text-anchor="middle" class="dg-text-dim">Accounting</text>
+      <rect x="244" y="160" width="172" height="30" class="dg-box" />
+      <text x="330" y="179" text-anchor="middle" class="dg-text-dim">Procurement</text>
+      <rect x="244" y="198" width="172" height="30" class="dg-box" />
+      <text x="330" y="217" text-anchor="middle" class="dg-text-dim">Projects &amp; risk</text>
+
+      <rect x="500" y="110" width="116" height="40" class="dg-box" />
+      <text x="558" y="134" text-anchor="middle" class="dg-text-dim">MySQL</text>
+
+      <rect x="220" y="272" width="220" height="40" class="dg-box dg-box-ext" />
+      <text x="330" y="288" text-anchor="middle" class="dg-text-accent">legacy core (refactored)</text>
+      <text x="330" y="303" text-anchor="middle" class="dg-text-dim">load times significantly reduced</text>
+
+      <line x1="154" y1="130" x2="216" y2="130" class="dg-line" marker-end="url(#ah)" />
+      <line x1="440" y1="130" x2="496" y2="130" class="dg-line" marker-end="url(#ah)" />
+      <line x1="330" y1="240" x2="330" y2="268" class="dg-line" marker-end="url(#ah)" />
+    </svg>
+  )
+}
+
+{
+  slug === 'zone-msp' && (
+    <svg class="dg" viewBox="0 0 640 300" role="img" aria-label="Zone MSP platform topology">
+      <Fragment set:html={defs} />
+      <rect x="24" y="104" width="130" height="52" class="dg-box" />
+      <text x="89" y="126" text-anchor="middle" class="dg-text">Service ops</text>
+      <text x="89" y="142" text-anchor="middle" class="dg-text">staff</text>
+
+      <rect x="220" y="52" width="220" height="180" class="dg-box dg-box-core" />
+      <text x="330" y="78" text-anchor="middle" class="dg-text-accent">Zone MSP</text>
+      <text x="330" y="94" text-anchor="middle" class="dg-text-dim">PHP · Laravel application</text>
+
+      <rect x="244" y="114" width="172" height="30" class="dg-box" />
+      <text x="330" y="133" text-anchor="middle" class="dg-text-dim">Accounting</text>
+      <rect x="244" y="152" width="172" height="30" class="dg-box" />
+      <text x="330" y="171" text-anchor="middle" class="dg-text-dim">Procurement</text>
+      <rect x="244" y="190" width="172" height="30" class="dg-box" />
+      <text x="330" y="209" text-anchor="middle" class="dg-text-dim">Risk management</text>
+
+      <rect x="500" y="104" width="116" height="40" class="dg-box" />
+      <text x="558" y="128" text-anchor="middle" class="dg-text-dim">MySQL</text>
+
+      <line x1="154" y1="130" x2="216" y2="130" class="dg-line" marker-end="url(#ah)" />
+      <line x1="440" y1="130" x2="496" y2="130" class="dg-line" marker-end="url(#ah)" />
+      <text x="330" y="262" text-anchor="middle" class="dg-text-dim">replaced fragmented manual workflows</text>
+    </svg>
+  )
+}
