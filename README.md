@@ -17,14 +17,20 @@ npm run build      # outputs static site to dist/
 npm run preview    # serve dist/ locally to verify
 ```
 
-## Deploy (aaPanel / nginx)
+## Deploy (automated pipeline)
 
-The build output in `dist/` is a plain static site — exactly like the old portfolio:
+```bash
+npm run deploy
+```
 
-1. Run `npm run build`
-2. Upload the **contents** of `dist/` into the website's document root in aaPanel
-   (the same folder where the old `index.html` used to live)
-3. Done — no server-side runtime needed. nginx serves the files directly.
+One command: builds the site, pushes the output to the `production` branch,
+and aaPanel's webhook takes it live within ~1 minute. If changes don't appear,
+purge the Cloudflare cache (Caching → Purge Everything).
+
+**Architecture:** `master` holds source (safe to push anytime — never goes
+live); `production` holds only built files and is watched by aaPanel.
+Never edit `production` by hand and never point aaPanel at `master` —
+the server runs no build step. See **AGENTS.md** for full operational details.
 
 Notes:
 - Case-study pages are routed as directories (`/projects/cc-portal/index.html`),
